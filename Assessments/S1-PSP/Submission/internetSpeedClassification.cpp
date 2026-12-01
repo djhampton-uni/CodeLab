@@ -22,13 +22,13 @@ int checkInput(string userPromt){//input vallidation adapted from the codelab re
 
 int main(){
     int speed;
-    string userPromt = "Enter your internet speed (in Mbps): ", speedClass;
+    string speedClass;
 
     //get user's internet speed
-    speed = checkInput(userPromt);
-    while (speed <= 0){//check that the speed is greater than 0 
+    speed = checkInput("Enter your internet speed (in Mbps): ");// get input vallidated before asigning the variable
+    while (speed <= 0){//check that the speed is greater than 0 as no internet has no speed
         cout << "Invalid input, try again" << endl;
-        speed = checkInput(userPromt);
+        speed = checkInput("Enter your internet speed (in Mbps): ");
     }
 
     //get speed class from the network speed
