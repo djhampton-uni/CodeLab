@@ -37,6 +37,10 @@ int main(){
     string bestDay;
     string userPrompt;
 
+    //set out how input should be formatted
+    cout << "Pace Tracker" << endl;
+    cout << "Enter values as hour.minutes" << endl;
+
     //take user input for time
     for (int i = 0; i < 7; i++){//iterate through the days and asign a value to the same index of the times array
         times[i] = checkInput("Time on " + days[i] + ": ");//get validated input
