@@ -3,12 +3,13 @@
 
 using namespace std;
 
-int checkInput(string userPromt){//input vallidation adapted from the codelab resources
+double checkInput(string userPromt){//input vallidation adapted from the codelab resources
     //Check if user enters valid input
     double value;
     cout << userPromt;
     cin >> value;
-    while (cin.fail()) {
+    int hours = value;
+    while (cin.fail() || value <= 0 || (value - hours) >= 0.6) {//make sure value is positive and not over an hour in minutes
         cout << "Invalid input, try again" << endl;
         cout << userPromt;
         cin.clear(); //clear bad input flag
@@ -17,6 +18,13 @@ int checkInput(string userPromt){//input vallidation adapted from the codelab re
     }
 
     return value;
+}
+
+int convertDecimalToMins(double value){//converts a decimal amount of an hour to minutes
+    int hours = value;//use int to get the the number of hours
+    value -= hours;//subtract the number of hours
+
+    return value * 60;
 }
 
 int main(){
@@ -59,7 +67,7 @@ int main(){
     cout << "Days under 7 minutes 30 seconds: ";
     for (int i = 0; i < 7; i++){
         if (times[i]){
-            if (times[i] < 7.5){
+            if (times[i] < 7.3){
                 cout << days[i] << " (" << times[i] << ") ";
             }
         }

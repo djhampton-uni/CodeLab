@@ -9,7 +9,7 @@ int checkInput(string userPromt){//input vallidation adapted from the codelab re
     int value;
     cout << userPromt;
     cin >> value;
-    while (cin.fail()) {
+    while (cin.fail() || value <= 0) {//check that the speed is greater than 0 as no internet has no speed
         cout << "Invalid input, try again" << endl;
         cout << userPromt;
         cin.clear(); //clear bad input flag
@@ -26,10 +26,6 @@ int main(){
 
     //get user's internet speed
     speed = checkInput("Enter your internet speed (in Mbps): ");// get input vallidated before asigning the variable
-    while (speed <= 0){//check that the speed is greater than 0 as no internet has no speed
-        cout << "Invalid input, try again" << endl;
-        speed = checkInput("Enter your internet speed (in Mbps): ");
-    }
 
     //get speed class from the network speed
     if (speed < 5){
