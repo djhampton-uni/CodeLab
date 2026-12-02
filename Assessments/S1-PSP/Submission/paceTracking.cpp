@@ -3,6 +3,22 @@
 
 using namespace std;
 
+int checkInput(string userPromt){//input vallidation adapted from the codelab resources
+    //Check if user enters valid input
+    double value;
+    cout << userPromt;
+    cin >> value;
+    while (cin.fail()) {
+        cout << "Invalid input, try again" << endl;
+        cout << userPromt;
+        cin.clear(); //clear bad input flag
+        cin.ignore(1000, '\n'); //ignore input
+        cin >> value; //get number again
+    }
+
+    return value;
+}
+
 int main(){
     double times[7];
     string days[7] = {"Monday", "Tuesday", "Wednesday",
@@ -11,11 +27,11 @@ int main(){
     double totalTimes = 0;
     double bestTime = 0;
     string bestDay;
+    string userPrompt;
 
     //take user input for time
     for (int i = 0; i < 7; i++){//iterate through the days and asign a value to the same index of the times array
-        cout << "Time on " << days[i] << ": ";
-        cin >> times[i];
+        times[i] = checkInput("Time on " + days[i] + ": ");//get validated input
 
         //add value to total to find average
         totalTimes += times[i];
@@ -43,7 +59,7 @@ int main(){
     cout << "Days under 7 minutes 30 seconds: ";
     for (int i = 0; i < 7; i++){
         if (times[i]){
-            if (times[i] <= 7.5){
+            if (times[i] < 7.5){
                 cout << days[i] << " (" << times[i] << ") ";
             }
         }
