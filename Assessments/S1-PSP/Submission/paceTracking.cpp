@@ -20,13 +20,6 @@ double checkInput(string userPromt){//input vallidation adapted from the codelab
     return value;
 }
 
-int convertDecimalToMins(double value){//converts a decimal amount of an hour to minutes
-    int hours = value;//use int to get the the number of hours
-    value -= hours;//subtract the number of hours
-
-    return value * 60;
-}
-
 int main(){
     double times[7];
     string days[7] = {"Monday", "Tuesday", "Wednesday",
