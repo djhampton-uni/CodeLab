@@ -2,6 +2,21 @@
 
 using namespace std;
 
+int checkInput(string userPromt){//input vallidation adapted from the codelab resources
+    int value;//Check if user enters valid input
+    cout << userPromt;
+    cin >> value;
+    while (cin.fail() || value < 0 || value > 4) {//check that the value is in the range of inputs
+        cout << "Invalid input, try again" << endl;
+        cout << userPromt;
+        cin.clear(); //clear bad input flag
+        cin.ignore(1000, '\n'); //ignore input
+        cin >> value; //get number again
+    }
+
+    return value;
+}
+
 void viewMenu(int menu){//Prints the current menu of options
     switch (menu){
         case 0:
@@ -63,55 +78,54 @@ int main(){
     while (running){
         cout << endl;//break up different menus
         viewMenu(currentMenu);
-        cin >> input;
+        input = checkInput("Enter selection: ");
 
-        switch (currentMenu)//controls behaviour of inputs depending on the current menu
-        {
-        case 0:
-            switch (input){//main menu
-                case 4:
-                    running = false;
-                    break;
-                
-                default:
-                    currentMenu = input;
-                    break;
-            }
-            break;
-        case 1:
-            switch (input){//earn points menu
-                case 1:
-                    points = earnPoints(points, 1);
-                    break;
-                case 2:
-                    points = earnPoints(points, 5);
-                    break;   
-                case 3:
-                    points = earnPoints(points, 10);
-                    break;
-                case 4:
-                    currentMenu = 0;
-                    break;
-            }  
-            break;
-        case 2:
-            switch (input){//redeem points menu
-                case 1:
-                    points = redeemPoints(points, 1);
-                    break;
-                case 2:
-                    points = redeemPoints(points, 5);
-                    break;   
-                case 3:
-                    points = redeemPoints(points, 10);
-                    break;
-                case 4:
-                    currentMenu = 0;
-                    break;
-            }  
-            break;
-        case 3:
-            switch (input){//view points menu
+        switch (currentMenu){//controls behaviour of inputs depending on the current menu
+            case 0:
+                switch (input){//main menu
+                    case 4:
+                        running = false;
+                        break;
+                    
+                    default:
+                        currentMenu = input;
+                        break;
+                }
+                break;
+            case 1:
+                switch (input){//earn points menu
+                    case 1:
+                        points = earnPoints(points, 1);
+                        break;
+                    case 2:
+                        points = earnPoints(points, 5);
+                        break;   
+                    case 3:
+                        points = earnPoints(points, 10);
+                        break;
+                    case 4:
+                        currentMenu = 0;
+                        break;
+                }  
+                break;
+            case 2:
+                switch (input){//redeem points menu
+                    case 1:
+                        points = redeemPoints(points, 1);
+                        break;
+                    case 2:
+                        points = redeemPoints(points, 5);
+                        break;   
+                    case 3:
+                        points = redeemPoints(points, 10);
+                        break;
+                    case 4:
+                        currentMenu = 0;
+                        break;
+                }  
+                break;
+            case 3:
+                switch (input){//view points menu
                 case 1:
                     displayPoints(points);
                     break;
